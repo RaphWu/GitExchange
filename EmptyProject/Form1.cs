@@ -6,6 +6,7 @@ using HidSharp;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using CalinDataTranslation;
 
 namespace EmptyProject
 {
@@ -18,41 +19,83 @@ namespace EmptyProject
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            StringBuilder sb = new StringBuilder();
-            foreach (var device in DeviceList.Local.GetHidDevices())
-            {
-                sb.AppendLine($"====================================");
-                sb.AppendLine($"Manufacturer     : {device.GetManufacturer()}");
-                sb.AppendLine($"Product          : {device.GetProductName()}");
-                sb.AppendLine($"VID              : 0x{device.VendorID:X4}");
-                sb.AppendLine($"PID              : 0x{device.ProductID:X4}");
-                sb.AppendLine($"Serial           : {GetSerialNumberOrEmpty(device)}");
-                sb.AppendLine($"Release Number   : {device.ReleaseNumber}");
-                sb.AppendLine($"Path             : {device.DevicePath}");
-                sb.AppendLine($"Input Length     : {device.GetMaxInputReportLength()}");
-                sb.AppendLine($"Output Length    : {device.GetMaxOutputReportLength()}");
-                sb.AppendLine($"Report Descriptor:");
-                sb.AppendLine($"{HidReportDumper.DumpProperties(device.GetReportDescriptor())}");
-            }
+            var cdt = new DataTranslation();
+            string ret = cdt.PROC_CHK_STRUCTURE_RULE(
+                "OA-25304-TELE",
+                "01",
+                "90",
+                "unOfficialDatabaseLink_1"
+                );
 
-            string result = sb.ToString();
-            textBox1.Text = result;
-
-            // 儲存 sb 的結果為 DeviceList.txt 到「我的文件」資料夾
-            try
-            {
-                string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DeviceList.txt");
-                File.WriteAllText(filePath, result, Encoding.UTF8);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    $"Cannot save DeviceList.txt: {ex.Message}",
-                    "Save Error",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-            }
         }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //    StringBuilder sb = new StringBuilder();
+        //    foreach (var device in DeviceList.Local.GetHidDevices())
+        //    {
+        //        sb.AppendLine($"====================================");
+        //        sb.AppendLine($"Manufacturer     : {device.GetManufacturer()}");
+        //        sb.AppendLine($"Product          : {device.GetProductName()}");
+        //        sb.AppendLine($"VID              : 0x{device.VendorID:X4}");
+        //        sb.AppendLine($"PID              : 0x{device.ProductID:X4}");
+        //        sb.AppendLine($"Serial           : {GetSerialNumberOrEmpty(device)}");
+        //        sb.AppendLine($"Release Number   : {device.ReleaseNumber}");
+        //        sb.AppendLine($"Path             : {device.DevicePath}");
+        //        sb.AppendLine($"Input Length     : {device.GetMaxInputReportLength()}");
+        //        sb.AppendLine($"Output Length    : {device.GetMaxOutputReportLength()}");
+        //        sb.AppendLine($"Report Descriptor:");
+        //        sb.AppendLine($"{HidReportDumper.DumpProperties(device.GetReportDescriptor())}");
+        //    }
+
+        //    string result = sb.ToString();
+        //    textBox1.Text = result;
+
+        //    儲存 sb 的結果為 DeviceList.txt 到「我的文件」資料夾
+        //    try
+        //    {
+        //        string filePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "DeviceList.txt");
+        //        File.WriteAllText(filePath, result, Encoding.UTF8);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        MessageBox.Show(
+        //            $"Cannot save DeviceList.txt: {ex.Message}",
+        //            "Save Error",
+        //            MessageBoxButtons.OK,
+        //            MessageBoxIcon.Warning);
+        //    }
+        //}
 
         private static string GetSerialNumberOrEmpty(HidDevice device)
         {

@@ -17,4 +17,16 @@
 		<PackageReference Include="HIDSharp" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<Reference Include="CalinDataTranslation">
+			<HintPath>..\src\CalinDataTranslation.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="CalinDataTranslation.dll">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
 </Project>
