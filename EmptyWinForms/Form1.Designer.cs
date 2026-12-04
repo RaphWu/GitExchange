@@ -28,36 +28,68 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.numTest = new System.Windows.Forms.NumericUpDown();
+            this.tbTest = new System.Windows.Forms.TextBox();
+            ((System.ComponentModel.ISupportInitialize)(this.numTest)).BeginInit();
             this.SuspendLayout();
             // 
-            // panel1
+            // numTest
             // 
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel1.Location = new System.Drawing.Point(15, 9);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(704, 496);
-            this.panel1.TabIndex = 0;
+            this.numTest.DecimalPlaces = 3;
+            this.numTest.ImeMode = System.Windows.Forms.ImeMode.Disable;
+            this.numTest.Increment = new decimal(new int[] {
+            1317,
+            0,
+            0,
+            196608});
+            this.numTest.Location = new System.Drawing.Point(79, 15);
+            this.numTest.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.numTest.Minimum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            -2147483648});
+            this.numTest.Name = "numTest";
+            this.numTest.Size = new System.Drawing.Size(120, 27);
+            this.numTest.TabIndex = 0;
+            this.numTest.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            // 
+            // tbTest
+            // 
+            this.tbTest.ImeMode = System.Windows.Forms.ImeMode.Disable;
+            this.tbTest.Location = new System.Drawing.Point(79, 55);
+            this.tbTest.Name = "tbTest";
+            this.tbTest.Size = new System.Drawing.Size(120, 27);
+            this.tbTest.TabIndex = 1;
+            this.tbTest.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(734, 514);
-            this.Controls.Add(this.panel1);
-            this.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(4);
+            this.ClientSize = new System.Drawing.Size(278, 98);
+            this.Controls.Add(this.tbTest);
+            this.Controls.Add(this.numTest);
+            this.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.Name = "Form1";
-            this.Padding = new System.Windows.Forms.Padding(15, 9, 15, 9);
+            this.Padding = new System.Windows.Forms.Padding(17, 12, 17, 12);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.numTest)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.NumericUpDown numTest;
+        private System.Windows.Forms.TextBox tbTest;
     }
 }

@@ -9,7 +9,8 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="LiveChartsCore.SkiaSharpView.WinForms" />
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<PackageReference Include="Calin.WinForms" />
 	</ItemGroup>
 
 </Project>
