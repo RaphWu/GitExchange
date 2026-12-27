@@ -15,6 +15,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="HIDSharp" />
+		<PackageReference Include="RJCP.SerialPortStream" />
 	</ItemGroup>
 
 	<ItemGroup>
